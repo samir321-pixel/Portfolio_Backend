@@ -6,6 +6,7 @@ from rest_framework.response import Response
 from django.core.mail import send_mail
 from Portfolio_Backend.settings import EMAIL_HOST_USER
 from django.template.loader import render_to_string
+from django.core.exceptions import ObjectDoesNotExist
 
 
 class ViewerCounterView(generics.ListAPIView):
@@ -22,10 +23,8 @@ class ViewerCounterView(generics.ListAPIView):
                 ViewerCounter.objects.create(count=1)
             serializer = self.get_serializer(self.get_queryset(), many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
-        except Exception as e:
-            dict = {}
-            dict["error"] = e
-            return Response(dict, status=status.HTTP_400_BAD_REQUEST)
+        except ObjectDoesNotExist:
+            return Response({"DOES_NOT_EXIST": "Does not exist"}, status=status.HTTP_404_NOT_FOUND)
 
 
 class ViewerPostView(generics.CreateAPIView):
@@ -41,10 +40,16 @@ class ViewerPostView(generics.CreateAPIView):
             message = serializer.validated_data.get('message')
             email = serializer.validated_data.get('email')
             data = serializer.save()
+
+            email_message = ""
+            try:
+                counter_query = ViewerCounter.objects.get(id=1)
+                count = counter_query.count
+            except ObjectDoesNotExist:
+                count = "Error in counting"
             msg_html = render_to_string('message.html',
                                         {'name': name, 'subject': subject, 'phone': phone, 'message': message,
-                                         'email': email, 'date': data.date})
-            email_message = ""
+                                         'email': email, 'date': data.date, 'count': count})
             send_mail(subject, email_message, EMAIL_HOST_USER, [email], html_message=msg_html)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:

@@ -1,12 +1,13 @@
 from django.db import models
-
+from phone_field import PhoneField
 
 # Create your models here.
-class viewers(models.Model):
+class viewer(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=300, null=True, blank=True)
     email = models.EmailField(max_length=200, null=True, blank=True)
     message = models.TextField()
+    phone = PhoneField(blank=True, unique=False)
     subject = models.TextField()
 
     def __str__(self):

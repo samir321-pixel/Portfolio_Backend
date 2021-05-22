@@ -69,7 +69,7 @@ REST_FRAMEWORK = {
 ROOT_URLCONF = 'Portfolio_Backend.urls'
 CORS_ORIGIN_ALLOW_ALL = False
 CORS_ORIGIN_WHITELIST = [
-    'http://samir-backend.herokuapp.com'
+    'https://samir-backend.herokuapp.com/'
 ]
 TEMPLATES = [
     {

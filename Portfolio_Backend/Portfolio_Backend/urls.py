@@ -17,6 +17,6 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('samir_@backend/', admin.site.urls),
     path('contact_me/', include('contact_me.urls')),
 ]

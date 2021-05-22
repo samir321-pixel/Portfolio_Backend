@@ -20,9 +20,12 @@ class ViewerPostView(generics.CreateAPIView):
             phone = serializer.validated_data.get('phone')
             message = serializer.validated_data.get('message')
             email = serializer.validated_data.get('email')
-            serializer.save()
-            msg_html = render_to_string('message.html', {'some_params': 'some_params'})
-            send_mail(subject, message, EMAIL_HOST_USER, [email], html_message=msg_html)
+            data = serializer.save()
+            msg_html = render_to_string('message.html',
+                                        {'name': name, 'subject': subject, 'phone': phone, 'message': message,
+                                         'email': email, 'date': data.date})
+            email_message = ""
+            send_mail(subject, email_message, EMAIL_HOST_USER, [email], html_message=msg_html)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(serializer.errors, status=status.HTTP_406_NOT_ACCEPTABLE)

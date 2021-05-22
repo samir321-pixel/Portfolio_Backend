@@ -14,3 +14,8 @@ class viewer(models.Model):
 
     def __str__(self):
         return "{}.{}".format(self.id, self.name)
+
+
+class ViewerCounter(models.Model):
+    count = models.IntegerField(default=0)
+

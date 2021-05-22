@@ -8,6 +8,26 @@ from Portfolio_Backend.settings import EMAIL_HOST_USER
 from django.template.loader import render_to_string
 
 
+class ViewerCounterView(generics.ListAPIView):
+    queryset = ViewerCounter.objects.all()
+    serializer_class = ViewerCountSerializer
+
+    def list(self, request, *args, **kwargs):
+        try:
+            if self.get_queryset():
+                data = ViewerCounter.objects.get(id=1)
+                data.count = data.count + 1
+                data.save()
+            else:
+                ViewerCounter.objects.create(count=1)
+            serializer = self.get_serializer(self.get_queryset(), many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            dict = {}
+            dict["error"] = e
+            return Response(dict, status=status.HTTP_400_BAD_REQUEST)
+
+
 class ViewerPostView(generics.CreateAPIView):
     queryset = viewer.objects.all()
     serializer_class = ViewerSerializer

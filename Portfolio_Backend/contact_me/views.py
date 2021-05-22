@@ -5,6 +5,7 @@ from .models import *
 from rest_framework.response import Response
 from django.core.mail import send_mail
 from Portfolio_Backend.settings import EMAIL_HOST_USER
+from django.template.loader import render_to_string
 
 
 class ViewerPostView(generics.CreateAPIView):
@@ -20,7 +21,8 @@ class ViewerPostView(generics.CreateAPIView):
             message = serializer.validated_data.get('message')
             email = serializer.validated_data.get('email')
             serializer.save()
-            send_mail(subject, message, EMAIL_HOST_USER, [email])
+            msg_html = render_to_string('message.html', {'some_params': 'some_params'})
+            send_mail(subject, message, EMAIL_HOST_USER, [email], html_message=msg_html)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(serializer.errors, status=status.HTTP_406_NOT_ACCEPTABLE)

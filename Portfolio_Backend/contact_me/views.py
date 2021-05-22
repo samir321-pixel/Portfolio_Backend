@@ -3,6 +3,8 @@ from rest_framework import generics, status
 from .serializers import *
 from .models import *
 from rest_framework.response import Response
+from django.core.mail import send_mail
+from Portfolio_Backend.settings import EMAIL_HOST_USER
 
 
 class ViewerPostView(generics.CreateAPIView):
@@ -12,7 +14,13 @@ class ViewerPostView(generics.CreateAPIView):
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=self.request.data)
         if serializer.is_valid(raise_exception=True):
+            name = serializer.validated_data.get('name')
+            subject = serializer.validated_data.get('subject')
+            phone = serializer.validated_data.get('phone')
+            message = serializer.validated_data.get('message')
+            email = serializer.validated_data.get('email')
             serializer.save()
+            send_mail(subject, message, EMAIL_HOST_USER, [email])
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(serializer.errors, status=status.HTTP_406_NOT_ACCEPTABLE)

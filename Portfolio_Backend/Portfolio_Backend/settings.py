@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'contact_me',
+    'drf_yasg',
     'phone_field',
     'corsheaders',
 ]
@@ -69,7 +70,7 @@ REST_FRAMEWORK = {
 ROOT_URLCONF = 'Portfolio_Backend.urls'
 CORS_ORIGIN_ALLOW_ALL = False
 CORS_ORIGIN_WHITELIST = [
-    'https://samir-backend.herokuapp.com/'
+    'https://samir-backend.herokuapp.com'
 ]
 TEMPLATES = [
     {

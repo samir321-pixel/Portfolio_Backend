@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-wc1n3g%y0^0llt_!4pdwi^#&#a78=57ym4)zq7acu)qkj5_gb!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['127.0.0.1', '127.0.0.1:5500']
+ALLOWED_HOSTS = ['samir-backend.herokuapp.com']
 
 SITE_ID = 1
 # Application definition
@@ -69,7 +69,7 @@ REST_FRAMEWORK = {
 ROOT_URLCONF = 'Portfolio_Backend.urls'
 CORS_ORIGIN_ALLOW_ALL = False
 CORS_ORIGIN_WHITELIST = [
-    'http://127.0.0.1:5500'
+    'http://samir-backend.herokuapp.com'
 ]
 TEMPLATES = [
     {

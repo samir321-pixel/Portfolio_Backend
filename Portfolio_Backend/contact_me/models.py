@@ -1,6 +1,7 @@
 from django.db import models
 from phone_field import PhoneField
 
+
 # Create your models here.
 class viewer(models.Model):
     id = models.AutoField(primary_key=True)
@@ -9,6 +10,7 @@ class viewer(models.Model):
     message = models.TextField()
     phone = PhoneField(blank=True, unique=False)
     subject = models.TextField()
+    date = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return "{}{}".format(self.name, self.id)

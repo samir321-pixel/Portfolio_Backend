@@ -32,6 +32,10 @@ class ViewerPostView(generics.CreateAPIView):
     serializer_class = ViewerSerializer
 
     def create(self, request, *args, **kwargs):
+        if self.request.data:
+            print(True)
+        else:
+            print(False)
         serializer = self.get_serializer(data=self.request.data)
         if serializer.is_valid(raise_exception=True):
             name = serializer.validated_data.get('name')

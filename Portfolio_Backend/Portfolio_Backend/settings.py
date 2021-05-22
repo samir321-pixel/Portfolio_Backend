@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-wc1n3g%y0^0llt_!4pdwi^#&#a78=57ym4)zq7acu)qkj5_gb!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['127.0.0.1']
+ALLOWED_HOSTS = ['127.0.0.1', '127.0.0.1:5500']
 
 SITE_ID = 1
 # Application definition
@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'contact_me',
     'phone_field',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -49,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'csp.middleware.CSPMiddleware',
     'csp.contrib.rate_limiting.RateLimitedCSPMiddleware',
     'django_http_referrer_policy.middleware.ReferrerPolicyMiddleware',
@@ -59,10 +61,9 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'Portfolio_Backend.urls'
 CORS_ORIGIN_ALLOW_ALL = False
-CORS_ORIGIN_WHITELIST = (
-    'http://localhost:3000'
-    # Here was the problem indeed and it has to be http://localhost:3000, not http://localhost:3000/
-)
+CORS_ORIGIN_WHITELIST = [
+    'http://127.0.0.1:5500'
+]
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',

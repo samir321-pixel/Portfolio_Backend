@@ -8,7 +8,6 @@ class viewer(models.Model):
     name = models.CharField(max_length=300, null=True, blank=True)
     email = models.EmailField(max_length=200, null=True, blank=True)
     message = models.TextField(null=True, blank=True)
-    phone = PhoneField(blank=True, unique=False)
     subject = models.TextField(null=True, blank=True)
     date = models.DateTimeField(auto_now=True)
 

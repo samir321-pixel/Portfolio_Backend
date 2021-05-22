@@ -50,6 +50,6 @@ class ViewerPostView(generics.CreateAPIView):
                                          'email': email, 'date': data.date, 'count': count})
             to_email = "saitwalsamir@gmail.com"
             send_mail(subject, email_message, EMAIL_HOST_USER, [to_email], html_message=msg_html)
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            return Response({"ok": "ok"}, status=status.HTTP_201_CREATED)
         else:
             return Response(serializer.errors, status=status.HTTP_406_NOT_ACCEPTABLE)

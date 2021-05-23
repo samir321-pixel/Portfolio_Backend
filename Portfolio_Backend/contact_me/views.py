@@ -7,7 +7,7 @@ from django.core.mail import send_mail
 from Portfolio_Backend.settings import EMAIL_HOST_USER
 from django.template.loader import render_to_string
 from django.core.exceptions import ObjectDoesNotExist
-
+import os
 
 class ViewerCounterView(generics.ListAPIView):
     queryset = ViewerCounter.objects.all()
@@ -48,8 +48,15 @@ class ViewerPostView(generics.CreateAPIView):
             msg_html = render_to_string('message.html',
                                         {'name': name, 'subject': subject, 'message': message,
                                          'email': email, 'date': data.date, 'count': count})
-            to_email = "saitwalsamir@gmail.com"
-            send_mail(subject, email_message, EMAIL_HOST_USER, [to_email], html_message=msg_html)
+            to_email = os.environ.get("TO_EMAIL")
+            try:
+                if send_mail(subject, email_message, EMAIL_HOST_USER, [to_email], html_message=msg_html):
+                    print("ok sended")
+                else:
+                    print("not sended")
+            except Exception as e:
+                print("sorry we fail", e)
             return Response({"ok": "ok"}, status=status.HTTP_201_CREATED)
+            # return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(serializer.errors, status=status.HTTP_406_NOT_ACCEPTABLE)

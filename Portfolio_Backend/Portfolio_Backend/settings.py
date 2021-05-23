@@ -11,7 +11,14 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 """
 import os
 from pathlib import Path
+from contact_me import tests
 
+# tests.run_email()
+# try:
+#     samir = os.environ.get('samir')
+#     print("value got from OS", samir)
+# except Exception as e:
+#     print("value not get from OS", e)
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECURE_CONTENT_TYPE_NOSNIFF = True
@@ -21,7 +28,7 @@ SECURE_BROWSER_XSS_FILTER = True
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-wc1n3g%y0^0llt_!4pdwi^#&#a78=57ym4)zq7acu)qkj5_gb!'
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -67,7 +74,6 @@ REST_FRAMEWORK = {
     ),
 }
 
-
 ROOT_URLCONF = 'Portfolio_Backend.urls'
 CORS_ORIGIN_ALLOW_ALL = True
 # CORS_ORIGIN_WHITELIST = [
@@ -101,7 +107,19 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+import socket
 
+print("this is host name", socket.gethostname())
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
+#         'NAME': 'd4tl75vdsv5naa',
+#         'USER': 'jicyqwxxlnkyxb',
+#         'PASSWORD': 'd04f267cf6364d32e404628fd8d22bb8bb577625da51f6da60ee35f1bab1a41d',
+#         'HOST': 'ec2-35-170-85-206.compute-1.amazonaws.com',
+#         'PORT': '5432',
+#     }
+# }
 # Password validation
 # https://docs.djangoproject.com/en/3.2/ref/settings/#auth-password-validators
 
@@ -146,8 +164,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
-EMAIL_HOST_USER = 'tecure.samir@gmail.com'
-EMAIL_HOST_PASSWORD = 'sam@123456'  # add password here
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')  # add password here
 EMAIL_USE_SSL = False
 CSP_DEFAULT_SRC = ['none']
 # When DEBUG is on we don't require HTTPS on our resources because in a local environment
